@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="Explore, survive, and claim the islands in a first-person survival adventure.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>Castaway — Crown of the Isles</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10251f;color:#f3edda;font:14px system-ui,sans-serif}main{position:fixed;inset:0}iframe{display:block;width:100%;height:100%;border:0}.install{position:fixed;z-index:5;right:14px;top:14px;padding:10px 14px;border:1px solid #ffffff36;border-radius:12px;background:#10251fe8;color:#f3edda;font-weight:700;cursor:pointer;backdrop-filter:blur(12px)}.install[hidden]{display:none}.install:hover{background:#294637}.offline{position:fixed;z-index:4;bottom:12px;left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:10px;background:#10251fe8;color:#d9e3d3;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}.offline.show{opacity:1}
+  </style>
+</head>
+<body>
+  <main><iframe id="game" title="Castaway survival game" allow="fullscreen; gamepad; pointer-lock" allowfullscreen></iframe></main>
+  <button class="install" id="install" hidden>Install game</button>
+  <div class="offline" id="offline">You are offline. Previously loaded game files are available.</div>
+  <script>
+    const frame=document.querySelector('#game');
+    const installButton=document.querySelector('#install');
+    let installPrompt;
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.hidden=false});
+    installButton.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true});
+    window.addEventListener('appinstalled',()=>{installButton.hidden=true});
+    const offline=document.querySelector('#offline');
+    function updateNetwork(){offline.classList.toggle('show',!navigator.onLine)}
+    addEventListener('online',updateNetwork);addEventListener('offline',updateNetwork);updateNetwork();
+    // Register the worker before loading the game so it can cache the game module on first play.
+    if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{}).finally(()=>{frame.src='./index.html'})}else frame.src='./index.html';
+  </script>
+</body>
+</html>

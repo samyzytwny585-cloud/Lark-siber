@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Castaway: Crown of the Isles",
+  "short_name": "Castaway",
+  "description": "A first-person island survival adventure.",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#10251f",
+  "theme_color": "#10251f",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
