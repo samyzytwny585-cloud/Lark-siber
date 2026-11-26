@@ -1,39 +1,36 @@
 # Castaway: Crown of the Isles
 
-A first-person JavaScript survival-game prototype set across a tropical archipelago. Search the plane wreck, gather resources, craft a spear and an outrigger, hunt wildlife, and claim the outer isle.
+A touch-first, first-person JavaScript survival game for Android phones. Explore a tropical island, salvage your plane wreck, gather resources, craft tools and an outrigger, hunt wildlife, and sail for the outer isles.
 
-## Play online
+## Play on Android
 
-Open [`app.html`](./app.html) from a static HTTPS host such as GitHub Pages. The app shell opens the game in `index.html`, offers installation when supported, and registers a service worker. For GitHub Pages, enable Pages in the repository settings and use the published site URL ending in `/app.html`.
+1. Publish the repository using GitHub Pages (Settings → Pages → deploy from the `main` branch), or any static HTTPS host.
+2. Open the published site on your Android phone in Chrome and visit **`/android.html`**.
+3. Rotate your phone to landscape, then tap **Start Surviving**. The first launch needs an internet connection to load Three.js. Once loaded, the service worker caches the game for later offline visits.
+4. Install it from Chrome's menu → **Install app** / **Add to Home screen**. The installed app launches directly into the Android touch version.
 
-The first visit needs an internet connection to download Three.js from jsDelivr. The service worker caches the app shell and game module as they load, enabling subsequent visits offline. Installability and the install prompt depend on browser support; serve over HTTPS (or localhost) and use a supported browser.
+A native APK is not included; this is an installable Progressive Web App (PWA), so no Play Store or Android Studio build is required. HTTPS is required for installation and service workers (localhost also works for development).
 
 ## Run locally
 
-From the repository directory, start a local web server:
+From the repository folder run `python -m http.server 8000`, then open `http://localhost:8000/android.html` on a phone on the same Wi-Fi network. For local-network phone testing, use your computer's LAN IP and ensure the firewall allows port 8000. Service-worker installation requires a secure context; use HTTPS for full PWA testing.
 
-```sh
-python -m http.server 8000
-```
+## Android touch controls
 
-Then visit `http://localhost:8000/app.html`. Do not launch the PWA entry with a `file://` URL: service workers and ES modules require HTTP(S).
+- **Left thumb joystick** — move
+- **Drag the right side** — look around
+- **GATHER** — interact with the object in the crosshair
+- **USE** — consume selected food or hunt with the spear
+- **CRAFT** — open the crafting menu
+- **SPRINT** — press and hold
+- **JUMP** — tap
+- **Inventory slots** — tap to equip
 
-## Controls
+## Game features
 
-- **WASD** — move
-- **Mouse** — look around (click the game to recapture the mouse)
-- **Shift** — sprint
-- **Space** — jump
-- **E** — interact with a nearby object
-- **C** — open crafting
-- **1–5** — select inventory slot
-- **Click** — use the selected item; hunt with a spear
+- Lightweight first-person 3D island built with Three.js
+- Plane wreck, trees, stones, berries, roaming animals, and ocean islands
+- Gathering, hunting, hunger/thirst/health/stamina, crafting, and boat travel
+- Landscape-oriented touch controls, responsive HUD, PWA manifest, app icon, and offline caching
 
-## Features
-
-- First-person 3D island, shoreline, distant island silhouettes, plane wreck, and wildlife
-- Resource gathering, survival meters, day progression, and simple hunting
-- Spear and boat crafting, plus a travel/claim progression loop
-- Responsive HUD, in-game crafting menu, installable PWA app shell, and service-worker caching
-
-Art and world geometry are generated from simple 3D primitives. This is a playable prototype that can grow with authored assets, NPCs, expanded islands, saving, and audio.
+The game is a playable prototype. Three.js is downloaded from jsDelivr on first play; after a successful load it is cached by the service worker for offline use.
